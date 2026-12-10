@@ -1,0 +1,1356 @@
+---
+title: "About Me"
+layout: null
+permalink: /about-me/
+---
+
+{% raw %}
+<!DOCTYPE html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Hoonrae Kim | AI Engineer</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon.png" />
+    <meta
+      content="Hoonrae Kim, AI Engineer at FORCS. NLP, Document AI, RAG and dialogue systems."
+      name="description"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #101828;
+        --blue: #164bff;
+        --muted: #526174;
+        --line: #dfe5ee;
+        --soft: #f4f6fa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Pretendard, system-ui, sans-serif;
+        color: var(--navy);
+        background: #fff;
+        line-height: 1.65;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible {
+        outline: 3px solid #739aff;
+        outline-offset: 4px;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: auto;
+        padding: 0 32px;
+      }
+      header {
+        background: var(--navy);
+        color: white;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 0;
+        border-bottom: 1px solid #ffffff25;
+      }
+      nav .brand {
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      nav .links {
+        display: flex;
+        gap: 22px;
+        font-size: 13px;
+        flex-wrap: wrap;
+        color: #cbd5e1;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 160px;
+        gap: 32px;
+        align-items: center;
+        padding: 56px 0 64px;
+      }
+      .eyebrow,
+      .kicker {
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .eyebrow {
+        color: #9cb5ff;
+      }
+      h1 {
+        font-size: clamp(38px, 6vw, 64px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        margin: 12px 0;
+      }
+      h1 small {
+        font-size: 0.38em;
+        color: #aab8ce;
+        font-weight: 500;
+        letter-spacing: 0;
+        display: inline-block;
+      }
+      .role {
+        font-size: 19px;
+        color: #dce5f5;
+        margin: 0;
+      }
+      .hero p {
+        color: #b9c7dc;
+        margin: 16px 0;
+      }
+      .avatar {
+        width: 160px;
+        aspect-ratio: 4/5;
+        background: #22314b;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        font-size: 44px;
+        font-weight: 800;
+        color: #a7bcff;
+      }
+      .avatar img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 15px;
+        border: 1px solid #ffffff40;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .btn.primary {
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+      .count {
+        font-size: 11px;
+        color: #dce5f5;
+        border-left: 1px solid #ffffff50;
+        padding-left: 9px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .tags span {
+        font-size: 12px;
+        padding: 4px 9px;
+        background: #eaf0ff;
+        color: #2346b8;
+        border-radius: 4px;
+      }
+      .hero .tags span {
+        background: #ffffff12;
+        color: #c4d4ff;
+      }
+      section {
+        padding: 42px 0;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .heading {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .kicker {
+        color: var(--blue);
+      }
+      h2 {
+        font-size: 27px;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      h3 {
+        font-size: 18px;
+        line-height: 1.4;
+        margin: 0 0 7px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .intro {
+        font-size: 16px;
+        max-width: 850px;
+      }
+      .intro strong {
+        color: var(--blue);
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 42px;
+      }
+      .entry {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .entry:last-child {
+        border: 0;
+      }
+      .date {
+        font-size: 12px;
+        color: var(--blue);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .project {
+        background: var(--soft);
+        padding: 23px;
+        border-top: 3px solid var(--blue);
+        border-radius: 0 0 7px 7px;
+      }
+      .project:last-child {
+        grid-column: 1/-1;
+      }
+      .project p {
+        font-size: 14px;
+      }
+      .project .metric {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--blue);
+        margin-top: 12px;
+        letter-spacing: -0.04em;
+      }
+      .project details {
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--blue);
+        font-weight: 650;
+      }
+      .paper {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 18px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .paper:last-child {
+        border: 0;
+      }
+      .paper .year {
+        font-size: 16px;
+        font-weight: 750;
+        color: var(--blue);
+      }
+      .paper h3 a:hover {
+        color: var(--blue);
+      }
+      .venue {
+        font-size: 12px;
+        font-weight: 750;
+        color: var(--blue);
+        margin-bottom: 6px;
+      }
+      .authors {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 6px 0;
+      }
+      .authors b {
+        color: var(--navy);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .desc {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      footer {
+        padding: 28px 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        background: transparent;
+        border: 1px solid #ffffff50;
+        color: white;
+        border-radius: 4px;
+        padding: 4px 10px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 640px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        nav {
+          align-items: flex-start;
+        }
+        nav .links {
+          gap: 10px;
+          font-size: 12px;
+        }
+        .hero {
+          grid-template-columns: 1fr 84px;
+          gap: 12px;
+          padding: 34px 0;
+        }
+        .avatar {
+          width: 84px;
+          font-size: 25px;
+        }
+        h1 {
+          font-size: 36px;
+        }
+        h1 small {
+          display: block;
+          margin-top: 8px;
+        }
+        .role {
+          font-size: 15px;
+        }
+        .hero p,
+        .intro {
+          font-size: 14px;
+        }
+        .split,
+        .projects {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        section {
+          padding: 30px 0;
+        }
+        h2 {
+          font-size: 23px;
+        }
+        .paper {
+          grid-template-columns: 42px minmax(0, 1fr);
+          gap: 10px;
+        }
+        .paper h3 {
+          font-size: 15px;
+        }
+        .desc {
+          font-size: 12.5px;
+        }
+        .project {
+          padding: 17px;
+        }
+        .heading {
+          margin-bottom: 14px;
+        }
+        .paper .year {
+          font-size: 13px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* Publication previews and organization logos */
+      .paper {
+        grid-template-columns: 64px 94px minmax(0, 1fr);
+        align-items: start;
+      }
+      .paper-cover {
+        display: grid;
+        place-items: center;
+        position: relative;
+        width: 94px;
+        aspect-ratio: 210/297;
+        background: #edf2ff;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        overflow: hidden;
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 700;
+        box-shadow: 0 3px 10px #10182812;
+      }
+      .paper-cover img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: white;
+      }
+      .paper-cover:hover {
+        border-color: var(--blue);
+      }
+      .org-entry {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 15px;
+        align-items: start;
+      }
+      .org-logo {
+        width: 72px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        overflow: hidden;
+      }
+      .org-logo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 6px;
+        background: #fff;
+      }
+      @media (max-width: 640px) {
+        .paper {
+          grid-template-columns: 60px minmax(0, 1fr);
+          gap: 5px 12px;
+        }
+        .paper .year {
+          grid-column: 1/-1;
+        }
+        .paper-cover {
+          width: 60px;
+        }
+        .paper h3 {
+          font-size: 14px;
+          overflow-wrap: anywhere;
+        }
+        .venue,
+        .authors {
+          overflow-wrap: anywhere;
+        }
+        .org-entry {
+          grid-template-columns: 54px minmax(0, 1fr);
+          gap: 10px;
+        }
+        .org-logo {
+          width: 54px;
+          height: 42px;
+        }
+        .org-entry .muted {
+          overflow-wrap: anywhere;
+        }
+      }
+
+      .newsrow {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 14px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .newsrow:last-child {
+        border: 0;
+      }
+      .newsrow time {
+        color: var(--blue);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .newsrow a {
+        color: var(--blue);
+      }
+      .service {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 4px 0;
+      }
+      .work-list {
+        margin: 14px 0 0;
+        padding-left: 18px;
+        font-size: 14px;
+      }
+      .work-list > li {
+        margin-bottom: 13px;
+      }
+      .work-list strong {
+        color: var(--navy);
+      }
+      .work-list ul {
+        padding-left: 17px;
+        margin: 4px 0;
+        color: var(--muted);
+        list-style: disc;
+      }
+      .work-list ul li {
+        margin: 3px 0;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 640px) {
+        .newsrow {
+          grid-template-columns: 58px minmax(0, 1fr);
+          gap: 8px;
+          font-size: 13px;
+        }
+        .newsrow time {
+          font-size: 12px;
+        }
+        .work-list {
+          font-size: 13px;
+          padding-left: 15px;
+        }
+        .work-list ul {
+          padding-left: 13px;
+        }
+      }
+    
+      /* Interactive profile photo stack */
+      .hero { grid-template-columns: minmax(0, 1fr) 230px; gap: 48px; }
+      .photo-stack { width: 100%; min-width: 0; }
+      .photo-deck { display: block; position: relative; width: 100%; aspect-ratio: 4/5; border: 0; padding: 0; background: transparent; isolation: isolate; }
+      .photo-card { position: absolute; inset: 12px 18px; border-radius: 12px; overflow: hidden; background: #22314b; border: 2px solid #ffffff90; box-shadow: 0 12px 28px #0005; transition: transform .45s cubic-bezier(.2,.75,.2,1), opacity .3s; }
+      .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .photo-card[data-position="0"] { z-index: 3; transform: rotate(-3deg); }
+      .photo-card[data-position="1"] { z-index: 2; transform: translate(13px, 2px) rotate(8deg) scale(.94); }
+      .photo-card[data-position="2"] { z-index: 1; transform: translate(-12px, 4px) rotate(-10deg) scale(.91); }
+      .photo-deck:hover .photo-card[data-position="0"] { transform: translateY(-5px) rotate(0); }
+      .photo-fallback { display: none; position: absolute; inset: 12px 18px; place-items: center; background: #22314b; border-radius: 12px; color: #a7bcff; font-size: 44px; font-weight: 800; }
+      .photo-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; }
+      .photo-controls button { width: 32px; height: 32px; padding: 0; border-radius: 50%; }
+      .photo-controls button:hover { background: #ffffff20; }
+      .photo-index { color: #b9c7dc; font-size: 11px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+      .photo-deck:focus-visible, .photo-controls button:focus-visible { outline: 2px solid #9cb5ff; outline-offset: 4px; }
+      @media (max-width: 640px) {
+        .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+        .photo-stack { width: 160px; justify-self: center; }
+        .photo-card, .photo-fallback { inset: 8px 13px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .photo-card { transition: none; }
+      }
+
+
+      /* Language switch */
+      #lang {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        flex: 0 0 94px;
+        width: 94px;
+        height: 34px;
+        padding: 3px;
+        border: 1px solid #ffffff40;
+        border-radius: 999px;
+        background: #ffffff0d;
+        isolation: isolate;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      #lang::before {
+        content: "";
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: 3px;
+        width: calc(50% - 3px);
+        border-radius: 999px;
+        background: #fff;
+        z-index: -1;
+        transition: transform .22s ease;
+      }
+      #lang span { color: #aab8ce; text-align: center; }
+      #lang[aria-checked="false"] .lang-ko,
+      #lang[aria-checked="true"] .lang-en { color: var(--navy); }
+      #lang[aria-checked="true"]::before { transform: translateX(100%); }
+      #lang:focus-visible { outline: 3px solid #739aff; outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) {
+        #lang::before { transition: none; }
+      }
+      /* Keep navigation visible throughout the page. */
+      .sticky-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--navy);
+        color: white;
+        box-shadow: 0 3px 12px rgba(16, 24, 40, 0.12);
+      }
+      html { scroll-padding-top: var(--nav-height, 80px); }
+      /* Mobile navigation and patent titles */
+      @media (max-width: 640px) {
+        nav {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 10px 16px;
+          padding: 12px 0 8px;
+        }
+        nav .brand { grid-column: 1; grid-row: 1; }
+        nav #lang { grid-column: 2; grid-row: 1; }
+        nav .links {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          min-width: 0;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          font-size: 13.5px;
+          font-weight: 600;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+          padding: 10px 0 4px;
+          border-top: 1px solid #ffffff20;
+        }
+        nav .links a {
+          flex-shrink: 0;
+          white-space: nowrap;
+          line-height: 1.5;
+        }
+        nav .links::-webkit-scrollbar { display: none; }
+        #patent .entry h3 {
+          font-size: 13.5px;
+          font-weight: 600;
+          line-height: 1.5;
+          word-break: keep-all;
+          overflow-wrap: anywhere;
+        }
+      }
+      /* Compact awards and scholarships on mobile. */
+      @media (max-width: 640px) {
+        #awards .entry {
+          padding: 9px 0;
+          font-size: 13px;
+          line-height: 1.5;
+        }
+        #awards .entry .date {
+          font-size: 11px;
+        }
+      }
+      nav .brand { display: inline-flex; align-items: center; gap: 8px; justify-self: start; letter-spacing: -0.02em; }
+      nav .brand img { width: 30px; height: 30px; border-radius: 7px; object-fit: contain; }
+    </style>
+  </head>
+  <body>
+    <div class="sticky-nav">
+      <div class="wrap">
+        <nav>
+          <a class="brand" href="#top"><img src="/assets/images/hoon-logo.png" alt="" width="30" height="30" /> <span>Hoon.</span></a>
+          <div class="links">
+            <a data-en="About" href="#about">소개</a
+            ><a data-en="News" href="#news">최근 소식</a
+            ><a data-en="Education" href="#education">학력</a
+            ><a data-en="Experience" href="#experience">경력</a
+            ><a data-en="Publications" href="#publications">논문</a>
+          </div>
+          <button id="lang" type="button" role="switch" aria-checked="false" aria-label="English language">
+            <span class="lang-ko">KO</span>
+            <span class="lang-en">EN</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+    <header>
+      <div class="wrap">
+        <div class="hero" id="top">
+          <div>
+            <div class="eyebrow" data-en="AI ENGINEER / FORCS">
+              AI ENGINEER / 포시에스
+            </div>
+            <h1>Hoonrae Kim <small>김훈래</small></h1>
+            <div class="role" data-en="AI Engineer, FORCS">
+              AI Engineer, 포시에스
+            </div>
+            <p data-en="Researching AI that solves real-world problems.">
+              실제 문제를 해결하는 AI를 연구합니다.
+            </p>
+            <div class="tags">
+              <span>Document AI</span><span>LLMs / RAG</span
+              ><span>Dialogue</span><span>Multimodal AI</span>
+            </div>
+            <div class="buttons">
+              <a class="btn primary" href="mailto:hoonrae@postech.ac.kr"
+                >Email ↗</a
+              ><a
+                class="btn"
+                href="https://scholar.google.co.kr/citations?user=YAcZeO0AAAAJ&amp;hl=ko"
+                rel="noopener"
+                target="_blank"
+                >Google Scholar ↗
+                <span class="count" hidden="" id="count"></span
+              ></a>
+            </div>
+          </div>
+          <div class="photo-stack" id="photo-stack">
+            <button class="photo-deck" type="button" aria-label="Next profile photo">
+              <span class="photo-card"><img src="/assets/images/profile.png" alt="Hoonrae Kim" /></span>
+              <span class="photo-card"><img src="/assets/images/profile-2.jpeg" alt="Hoonrae Kim — casual portrait" /></span>
+              <span class="photo-card"><img src="/assets/images/profile-3.jpeg" alt="Hoonrae Kim — another portrait" /></span>
+              <span class="photo-fallback">Hoon.</span>
+            </button>
+            <div class="photo-controls">
+              <button class="photo-prev" type="button" aria-label="Previous photo">←</button>
+              <span class="photo-index" aria-live="polite">01 / 03</span>
+              <button class="photo-next" type="button" aria-label="Next photo">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="about">
+        <div class="heading">
+          <span class="kicker">01 /</span>
+          <h2 data-en="About me">소개</h2>
+        </div>
+        <div class="intro">
+          <p
+            data-en="I studied software and data science at Sejong University and earned a master's degree in artificial intelligence at POSTECH, working in the NLP Lab under Professor Gary Geunbae Lee."
+          >
+            세종대학교에서 소프트웨어와 데이터사이언스를 전공하고,
+            포항공과대학교 인공지능대학원 자연어처리 연구실에서 이근배 교수님의
+            지도 아래 석사 학위를 취득했습니다.
+          </p>
+          <p
+            data-en="I currently work as an AI Engineer at FORCS, focusing on document AI, LLM-based retrieval and question answering, and practical AI prototypes. My research also spans multimodal counseling dialogue and grammatical error correction."
+          >
+            현재 포시에스에서 AI Engineer로 근무하며
+            <strong>Document AI, LLM 기반 검색 및 질의응답</strong>을
+            연구·개발하고 있습니다. 대학원 과정 동안에는 멀티모달 정신 건강 상담 대화와 문법 오류 교정을 주로 연구했습니다.
+          </p>
+          <p
+            data-en="I enjoy turning ideas into working demos, validating them through feedback, and solving problems collaboratively."
+          >
+            아이디어를 데모로 구현하고, 피드백을 통해 검증하며 개선하는 과정을 좋아합니다.
+          </p>
+        </div>
+      </section>
+      <section id="news">
+        <div class="heading">
+          <span class="kicker">·</span>
+          <h2 data-en="Recent News">최근 소식</h2>
+        </div>
+        <div class="newsrow">
+          <time>2026.11</time>
+          <div>
+            <span aria-hidden="true">📄</span>
+            <a href="#pub-s3"><b>S³</b></a>
+            <span
+              data-en="was published in ACM Transactions on Computing for Healthcare."
+              >논문이 ACM Transactions on Computing for Healthcare에 게재되었습니다.</span
+            >
+          </div>
+        </div>
+        <div class="newsrow">
+          <time>2026.03</time>
+          <div>
+            <span aria-hidden="true">🎉</span>
+            <span data-en="Promoted to Full-time Researcher at FORCS.">포시에스에서 전임연구원으로 승진했습니다.</span>
+          </div>
+        </div>
+        <div class="newsrow">
+          <time>2025.11</time>
+          <div>
+            <span aria-hidden="true">📄</span>
+            <a href="#pub-mirror"><b>MIRROR</b></a>
+            <span data-en="was published at EMNLP 2025."
+              >논문이 EMNLP 2025에 게재되었습니다.</span
+            >
+          </div>
+        </div>
+        <div class="newsrow">
+          <time>2025.04</time>
+          <div>
+            <span aria-hidden="true">📄</span>
+            <a href="#pub-m2cosc"><b>M2CoSC</b></a>
+            <span data-en="was published at NAACL 2025."
+              >논문이 NAACL 2025에 게재되었습니다.</span
+            >
+          </div>
+        </div>
+        <div class="newsrow">
+          <time>2024.08</time>
+          <div>
+            <span aria-hidden="true">💼</span>
+            <span data-en="Joined FORCS as a Researcher."
+              >포시에스에 연구원으로 합류했습니다.</span
+            >
+            <span style="font-size: 0.85em; color: var(--muted);" data-en="(Specialized Research Personnel)">(전문연구요원)</span>
+          </div>
+        </div>
+      </section>
+      <section id="education">
+        <div class="heading">
+          <span class="kicker">02 /</span>
+          <h2 data-en="Education">학력</h2>
+        </div>
+        <div class="entry org-entry">
+          <div class="org-logo">
+            POSTECH<img
+              alt=""
+              loading="lazy"
+              onerror="this.remove()"
+              src="/assets/images/experience/postech.png"
+            />
+          </div>
+          <div>
+            <div class="date">2022.02 — 2024.02</div>
+            <h3 data-en="POSTECH">포항공과대학교</h3>
+            <div data-en="M.S. in Artificial Intelligence">
+              인공지능대학원 석사
+            </div>
+            <div class="muted">
+              <span data-en="NLP Lab">자연어처리 연구실</span> ·
+              <a
+                data-en="Prof. Gary Geunbae Lee ↗"
+                href="https://nlp.postech.ac.kr/"
+                rel="noopener"
+                target="_blank"
+                >이근배 교수님 ↗</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="entry org-entry">
+          <div class="org-logo">
+            SEJONG<img
+              alt=""
+              loading="lazy"
+              onerror="this.remove()"
+              src="/assets/images/experience/sejong.png"
+            />
+          </div>
+          <div>
+            <div class="date">2018.03 — 2022.02</div>
+            <h3 data-en="Sejong University">세종대학교</h3>
+            <div data-en="B.S. in Software · Double major in Data Science">
+              소프트웨어학과 · 데이터사이언스 복수전공
+            </div>
+            <div class="muted" data-en="Major GPA 4.29/4.5 · Overall GPA 4.19/4.5 (2/30)">
+              전공 평점 4.29/4.5 · 전체 평점 4.19/4.5 (2/30)
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="experience">
+        <div class="heading">
+          <span class="kicker">03 /</span>
+          <h2 data-en="Experience">경력</h2>
+        </div>
+        <div class="entry org-entry">
+          <div class="org-logo">
+            FORCS<img
+              alt=""
+              loading="lazy"
+              onerror="this.remove()"
+              src="/assets/images/experience/forcs.png"
+            />
+          </div>
+          <div>
+            <div class="date" data-en="2024.08 — Present">2024.08 — 현재</div>
+            <h3 data-en="FORCS">포시에스</h3>
+            <div data-en="AI Engineer · AI Team, R&amp;D Center">
+              AI Engineer · 연구소 AI팀
+            </div>
+            <div
+              class="service"
+              data-en="Specialized Research Personnel (alternative military service)"
+            >
+              전문연구요원 근무 (병역 대체복무)
+            </div>
+            <div class="muted">Document AI / LLM / RAG</div>
+            <ul class="work-list">
+              <li>
+                <strong data-en="Automated Contract Review"
+                  >자동 계약 검토 서비스</strong
+                >
+                <ul>
+                  <li
+                    data-en="Proposed and implemented clause-level document structuring to improve retrieval of contractual evidence."
+                  >
+                    계약서 조항 단위 구조화를 통한 RAG 검색 개선 방법 제안 및
+                    구현
+                  </li>
+                  <li
+                    data-en="Implemented document parsing with Docling, LLM-based clause grouping, and cross-clause reference extraction."
+                  >
+                    Docling 기반 문서 파싱, LLM 기반 조항 그룹화 및 조항 간 참조
+                    관계 추출
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong data-en="Clause-based Contract QA"
+                  >조항 기반 계약서 질의응답</strong
+                >
+                <ul>
+                  <li
+                    data-en="Developed a clause-based contract QA chatbot (PoC)."
+                  >
+                    조항 기반 계약서 질의응답 챗봇 PoC 개발
+                  </li>
+                  <li
+                    data-en="Compared chunking strategies and selected relevant clauses for LLM context."
+                  >
+                    청킹 방식 비교 실험 및 질의 맥락에 필요한 조항 선별
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong data-en="In-house Document Explorer"
+                  >사내 문서 탐색 도구</strong
+                >
+                <ul>
+                  <li
+                    data-en="Developed a web-based document explorer to streamline AI experiment and demo dataset preparation."
+                  >
+                    AI 실험 및 데모용 데이터셋 준비를 위한 웹 기반 문서 탐색
+                    도구 개발
+                  </li>
+                  <li
+                    data-en="Implemented metadata extraction, document classification, and a filterable web interface."
+                  >
+                    문서 메타정보 추출, 문서 유형 분류 및 필터 기반 탐색 UI 구현
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry org-entry">
+          <div class="org-logo">
+            POSTECH<img alt="POSTECH" loading="lazy" onerror="this.remove()" src="/assets/images/experience/postech.png" />
+          </div>
+          <div>
+            <div class="date">2022.02 — 2024.02</div>
+            <h3 data-en="POSTECH">포항공과대학교</h3>
+            <div data-en="Graduate Researcher · Natural Language Processing Lab">석사 연구원 · 자연어처리 연구실</div>
+            <div class="muted" data-en="Advisor: Prof. Gary Geunbae Lee">지도교수: 이근배 교수님</div>
+            <ul class="work-list">
+              <li>
+                <strong data-en="Development of Digital Therapeutics to Improve Communication Skills in People with Autism">자폐증 환자의 의사소통 능력 향상을 위한 디지털치료제 개발</strong>
+                <div class="muted" data-en="Funded by MSIT and IITP · No. 2022-0-00223 (Subproject 2)">과학기술정보통신부 · 정보통신기획평가원(IITP) · 과제번호 2022-0-00223 (세부2)</div>
+                <ul>
+                  <li data-en="Contributed to the project proposal and served as the lab-level project lead (PI role).">과제 제안서 작성 및 연구실 내 과제 실무 책임자(PI 역할) 수행</li>
+                  <li data-en="Developed task-oriented, open-domain, and scenario-based dialogue systems to support speaking practice.">말하기 유도를 위한 목적 지향, 오픈 도메인, 시나리오 기반 대화 시스템 연구·개발</li>
+                  <li data-en="Implemented model serving and APIs using Docker and Flask.">Docker, Flask 기반 모델 서빙 및 API 구축</li>
+                </ul>
+              </li>
+              <li>
+                <strong data-en="Teaching Assistant (TA)">강의 조교(TA)</strong>
+                <ul>
+                  <li data-en="Fall 2022 · Introduction to Artificial Intelligence (AIGS102)">2022년 2학기 인공지능기초(AIGS102)</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry org-entry">
+          <div class="org-logo">
+            SEJONG<img alt="" loading="lazy" onerror="this.remove()" src="/assets/images/experience/sejong.png" />
+          </div>
+          <div>
+            <div class="date">2020.03 — 2022.02</div>
+            <h3 data-en="Sejong University">세종대학교</h3>
+            <div data-en="Undergraduate Researcher · Intelligent Software Lab">학부연구생 · 지능형 소프트웨어 연구실</div>
+            <div class="muted" data-en="Advisor: Prof. Joon Yeon Choeh">지도교수: 최준연 교수님</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="publications">
+        <div class="heading">
+          <span class="kicker">04 /</span>
+          <h2 data-en="Publications">논문</h2>
+        </div>
+        <article class="paper" id="pub-s3">
+          <div class="year">2026</div>
+          <a
+            aria-label="S³: Sequential Self-feeding Slot Prediction for Explainable Cognitive Reframing in Task-Oriented Dialogue ↗"
+            class="paper-cover"
+            href="https://dl.acm.org/doi/10.1145/3833080"
+            rel="noopener noreferrer"
+            target="_blank"
+            >PAPER<img
+              alt=""
+              loading="lazy"
+              onerror="this.remove()"
+              src="/assets/images/paper/2026-acm-s3.png"
+          /></a>
+          <div>
+            <div class="venue">
+              ACM Transactions on Computing for Healthcare · Vol. 8, No. 1
+              (2026)
+            </div>
+            <h3>
+              <a
+                href="https://dl.acm.org/doi/10.1145/3833080"
+                rel="noopener"
+                target="_blank"
+                >S³: Sequential Self-feeding Slot Prediction for Explainable
+                Cognitive Reframing in Task-Oriented Dialogue ↗</a
+              >
+            </h3>
+            <div class="authors">
+              Subin Kim*, <b>Hoonrae Kim*</b>, Gary Geunbae Lee
+            </div>
+            <div
+              class="desc"
+              data-en="Models cognitive reframing as dialogue state tracking to improve reasoning and interpretability."
+            >
+              인지 재구성을 대화 상태 추적으로 모델링하여 추론 성능과 해석
+              가능성을 개선한 연구.
+            </div>
+          </div>
+        </article>
+        <article class="paper" id="pub-mirror">
+          <div class="year">2025</div>
+          <a
+            aria-label="MIRROR: Multimodal Cognitive Reframing Therapy for Rolling with Resistance ↗"
+            class="paper-cover"
+            href="https://aclanthology.org/2025.emnlp-main.751v2.pdf"
+            rel="noopener noreferrer"
+            target="_blank"
+            >PAPER<img
+              alt=""
+              loading="lazy"
+              onerror="this.remove()"
+              src="/assets/images/paper/2025-emnlp-mirror.png"
+          /></a>
+          <div>
+            <div class="venue">EMNLP 2025</div>
+            <h3>
+              <a
+                href="https://aclanthology.org/2025.emnlp-main.751v2.pdf"
+                rel="noopener"
+                target="_blank"
+                >MIRROR: Multimodal Cognitive Reframing Therapy for Rolling with
+                Resistance ↗</a
+              >
+            </h3>
+            <div class="authors">
+              Subin Kim*, <b>Hoonrae Kim*</b>, Jihyun Lee*, Yejin Jeon*, Gary
+              Geunbae Lee
+            </div>
+            <div
+              class="desc"
+              data-en="Multimodal counseling dataset and emotional captioning for handling client resistance."
+            >
+              내담자의 저항에 대응하기 위한 멀티모달 상담 데이터셋 및 Emotional
+              Captioning 기법 제안.
+            </div>
+          </div>
+        </article>
+        <article class="paper" id="pub-m2cosc">
+          <div class="year">2025</div>
+          <a
+            aria-label="Multimodal Cognitive Reframing Therapy via Multi-Hop Psychotherapeutic Reasoning ↗"
+            class="paper-cover"
+            href="https://aclanthology.org/2025.naacl-long.250/"
+            rel="noopener noreferrer"
+            target="_blank"
+            >PAPER<img
+              alt=""
+              loading="lazy"
+              onerror="this.remove()"
+              src="/assets/images/paper/2025-naacl-multihop.png"
+          /></a>
+          <div>
+            <div class="venue">NAACL 2025</div>
+            <h3>
+              <a
+                href="https://aclanthology.org/2025.naacl-long.250/"
+                rel="noopener"
+                target="_blank"
+                >Multimodal Cognitive Reframing Therapy via Multi-Hop
+                Psychotherapeutic Reasoning ↗</a
+              >
+            </h3>
+            <div class="authors">
+              Subin Kim*, <b>Hoonrae Kim*</b>, Heejin Do, Gary Geunbae Lee
+            </div>
+            <div
+              class="desc"
+              data-en="M2CoSC dataset and multi-hop reasoning for multimodal cognitive reframing therapy."
+            >
+              멀티모달 인지 재구성 상담 데이터셋 M2CoSC 및 멀티홉 심리치료 추론
+              기법 제안.
+            </div>
+          </div>
+        </article>
+        <article class="paper" id="pub-gec">
+          <div class="year">2022</div>
+          <a
+            aria-label="한국어 문법 오류 교정 모델을 위한 문장 단위 디노이징 학습법 ↗"
+            class="paper-cover"
+            href="https://scholar.google.co.kr/citations?view_op=view_citation&amp;user=YAcZeO0AAAAJ&amp;citation_for_view=YAcZeO0AAAAJ:YsMSGLbcyi4C"
+            rel="noopener noreferrer"
+            target="_blank"
+            >PAPER<img
+              alt=""
+              loading="lazy"
+              onerror="this.remove()"
+              src="/assets/images/paper/2022-hclt-gec.png"
+          /></a>
+          <div>
+            <div
+              class="venue"
+              data-en="Human and Cognitive Language Technology (HCLT)"
+            >
+              한글 및 한국어 정보처리 학술대회 (HCLT)
+            </div>
+            <h3>
+              <a
+                data-en="Sentence-level Denoising Training for Korean Grammatical Error Correction Models ↗"
+                href="https://scholar.google.co.kr/citations?view_op=view_citation&amp;user=YAcZeO0AAAAJ&amp;citation_for_view=YAcZeO0AAAAJ:YsMSGLbcyi4C"
+                rel="noopener"
+                target="_blank"
+                >한국어 문법 오류 교정 모델을 위한 문장 단위 디노이징 학습법
+                ↗</a
+              >
+            </h3>
+            <div
+              class="authors"
+              data-en="<b>Hoonrae Kim</b>, Yunsu Kim, Gary Geunbae Lee"
+            >
+              <b>김훈래</b>, 김윤수, 이근배
+            </div>
+            <div class="desc" data-en="Improved Korean grammatical error correction through sentence-level denoising pre-training with pronunciation- and edit-distance-based noise.">
+              발음 및 편집거리 기반 노이즈를 활용한 문장 단위 디노이징 사전학습으로 한국어 문법 오류 교정 성능 개선
+            </div>
+          </div>
+        </article>
+        <p class="muted">* Equal contribution</p>
+      </section>
+      <section id="thesis">
+        <div class="heading">
+          <span class="kicker">05 /</span>
+          <h2 data-en="Master's Thesis">석사 학위논문</h2>
+        </div>
+        <article class="paper">
+          <div class="year">2024</div>
+          <a
+            aria-label="Explicitly Relevant Example-based Grammatical Feedback Generation for Language Learners ↗"
+            class="paper-cover"
+            href="https://poasis.postech.ac.kr/handle/2014.oak/123310"
+            rel="noopener noreferrer"
+            target="_blank"
+            >THESIS<img
+              alt=""
+              loading="lazy"
+              onerror="this.remove()"
+              src="/assets/images/paper/2024-master-thesis.png"
+          /></a>
+          <div>
+            <div class="venue" data-en="POSTECH">포항공과대학교</div>
+            <h3>
+              <a
+                href="https://poasis.postech.ac.kr/handle/2014.oak/123310"
+                rel="noopener"
+                target="_blank"
+                >Explicitly Relevant Example-based Grammatical Feedback
+                Generation for Language Learners ↗</a
+              >
+            </h3>
+            <div class="authors"><b>Hoonrae Kim</b></div>
+            <div class="desc" data-en="Proposed GrammarMentor, a grammatical feedback generation system for language learners combining error type classification, error correction, and relevant example retrieval.">
+              문법 오류 유형 분류, 오류 교정 및 관련 예제 검색을 결합한 언어 학습자용 문법 피드백 생성 시스템 GrammarMentor 제안
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="patent">
+        <div class="heading">
+          <span class="kicker">06 /</span>
+          <h2>Patent &amp; Software</h2>
+        </div>
+        <div class="entry">
+          <div class="date">2022.12.28 · Patent application</div>
+          <h3
+            data-en="Training dataset construction and model training for grammatical error correction"
+          >
+            문법 오류 교정을 위한 학습 데이터셋 구축 방법과, 이를 사용한 문법
+            오류 교정 모델 학습 방법 및 장치
+          </h3>
+          <div class="muted">10-2022-0188024</div>
+        </div>
+        <div class="entry">
+          <div class="date">2022.11.14 · Software registration</div>
+          <h3
+            data-en="Korean grammatical error correction model trained with sentence-level denoising"
+          >
+            한국어 문법 오류 교정 모델을 위한 문장 단위 디노이징 학습법으로
+            학습한 고성능 한국어 문법 오류 교정 모델
+          </h3>
+          <div class="muted">C-2022-045068</div>
+        </div>
+      </section>
+      <section id="awards">
+        <div class="heading">
+          <span class="kicker">07 /</span>
+          <h2>Awards &amp; Scholarships</h2>
+        </div>
+        <div class="entry">
+          <span class="date">2021.03</span>
+          <span data-en="Sejong University Merit Scholarship (3rd place)"
+            >세종대학교 성적우수장학금 (3위)</span
+          >
+        </div>
+        <div class="entry">
+          <span class="date">2020.03</span>
+          <span data-en="Sejong University Merit Scholarship (1st place)"
+            >세종대학교 성적우수장학금 (1위)</span
+          >
+        </div>
+        <div class="entry">
+          <span class="date">2019.12</span>
+          <span data-en="Encouragement Award, university SW coding competition"
+            >교내 SW코딩경시대회 장려상</span
+          >
+        </div>
+        <div class="entry">
+          <span class="date">2018.12</span>
+          <span data-en="4th place, 5th Sejong University SW competition"
+            >제5회 세종대학교 SW 경시대회 4등</span
+          >
+        </div>
+        <div class="entry">
+          <span class="date">2021.11</span>
+          <span data-en="Engineer Information Processing certification"
+            >정보처리기사 취득</span
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      © Hoonrae Kim ·
+      <a href="mailto:hoonrae@postech.ac.kr">hoonrae@postech.ac.kr</a>
+    </footer>
+    <script>
+      const nodes = [...document.querySelectorAll("[data-en]")];
+      nodes.forEach((n) => (n.dataset.ko = n.innerHTML));
+      document.getElementById("lang").addEventListener("click", () => {
+        const en = document.documentElement.lang === "ko";
+        document.documentElement.lang = en ? "en" : "ko";
+        nodes.forEach((n) => {
+          if (en) n.textContent = n.dataset.en;
+          else n.innerHTML = n.dataset.ko;
+        });
+        document.getElementById("lang").setAttribute("aria-checked", String(en));
+      });
+      if (location.protocol !== "file:")
+        fetch("/assets/data/scholar.json", { cache: "no-cache" })
+          .then((r) => {
+            if (!r.ok) throw Error();
+            return r.json();
+          })
+          .then((d) => {
+            if (Number.isInteger(d.citations) && d.citations >= 0) {
+              const c = document.getElementById("count");
+              c.textContent =
+                d.citations.toLocaleString("en-US") + " citations";
+              c.hidden = false;
+              if (typeof d.updated_at === "string")
+                c.title = "Last updated: " + d.updated_at.slice(0, 10);
+            }
+          })
+          .catch(() => {});
+
+      // Rotate available photos only; missing optional files are ignored.
+      (() => {
+        const stack = document.getElementById("photo-stack");
+        const deck = stack.querySelector(".photo-deck");
+        const cards = [...stack.querySelectorAll(".photo-card")];
+        const controls = stack.querySelector(".photo-controls");
+        let active = 0;
+        function render() {
+          const available = cards.filter(c => !c.hidden);
+          active = available.length ? (active + available.length) % available.length : 0;
+          available.forEach((c, i) => {
+            c.dataset.position = (i - active + available.length) % available.length;
+          });
+          stack.querySelector(".photo-index").textContent =
+            String(active + 1).padStart(2, "0") + " / " + String(available.length).padStart(2, "0");
+          controls.hidden = available.length < 2;
+          deck.disabled = available.length < 2;
+          stack.querySelector(".photo-fallback").style.display = available.length ? "none" : "grid";
+        }
+        function move(delta) { active += delta; render(); }
+        cards.forEach(c => {
+          const img = c.querySelector("img");
+          const fail = () => { c.hidden = true; render(); };
+          img.addEventListener("error", fail);
+          if (img.complete && !img.naturalWidth) fail();
+        });
+        deck.addEventListener("click", () => move(1));
+        stack.querySelector(".photo-prev").addEventListener("click", () => move(-1));
+        stack.querySelector(".photo-next").addEventListener("click", () => move(1));
+        render();
+      })();
+
+    </script>
+    <script>
+      const stickyNav = document.querySelector('.sticky-nav');
+      function syncNavHeight() {
+        document.documentElement.style.setProperty('--nav-height', stickyNav.offsetHeight + 'px');
+      }
+      syncNavHeight();
+      if ('ResizeObserver' in window) new ResizeObserver(syncNavHeight).observe(stickyNav);
+      window.addEventListener('resize', syncNavHeight);
+    </script>
+  </body>
+</html>
+
+{% endraw %}
