@@ -680,6 +680,11 @@ permalink: /about-me/
       }
       nav .brand { display: inline-flex; align-items: center; gap: 8px; justify-self: start; letter-spacing: -0.02em; }
       nav .brand img { width: 30px; height: 30px; border-radius: 7px; object-fit: contain; }
+      #awards .entry .date {
+        display: inline-block;
+        min-width: 5.5em;
+        margin-right: 1em;
+      }
     </style>
   </head>
   <body>
@@ -756,23 +761,33 @@ permalink: /about-me/
         </div>
         <div class="intro">
           <p
-            data-en="I studied software and data science at Sejong University and earned a master's degree in artificial intelligence at POSTECH, working in the NLP Lab under Professor Gary Geunbae Lee."
+            data-en="I studied at Sejong University, majoring in Software with a double major in Data Science, and then studied natural language processing at the POSTECH Graduate School of Artificial Intelligence under Professor Gary Geunbae Lee. During my master's program, I focused mainly on grammatical error correction and automated feedback generation. I also expanded into psychological counseling, a long-standing interest of mine, building a multimodal counseling dataset and developing counseling dialogue systems. I have presented this research at international conferences including EMNLP and NAACL."
           >
-            세종대학교에서 소프트웨어와 데이터사이언스를 전공하고,
-            포항공과대학교 인공지능대학원 자연어처리 연구실에서 이근배 교수님의
-            지도 아래 석사 학위를 취득했습니다.
+            세종대학교에서 소프트웨어를 전공하고 데이터사이언스를 복수전공하였으며,
+            이후 이근배 교수님의 지도 아래 포항공과대학교 인공지능대학원에서
+            자연어처리를 공부했습니다. 석사 과정에서는 문법 오류 교정 및 자동 피드백
+            생성을 주된 연구 주제로 다루었으며, 평소 관심을 가지고 있던 심리상담
+            분야로 연구 영역을 넓혀 멀티모달 심리상담 데이터셋 구축 및 상담 대화
+            시스템 개발에 관한 연구도 수행했습니다. 관련 연구 성과를 EMNLP, NAACL 등
+            국제 학회에 발표했습니다.
           </p>
           <p
-            data-en="I currently work as an AI Engineer at FORCS, focusing on document AI, LLM-based retrieval and question answering, and practical AI prototypes. My research also spans multimodal counseling dialogue and grammatical error correction."
+            data-en="I currently work as an AI Engineer at FORCS, researching and developing <strong>Document AI and LLM-based search and question answering</strong>. In particular, I work on information retrieval that leverages document structure and semantic relationships, automated contract review, and document-grounded question answering systems."
           >
-            현재 포시에스에서 AI Engineer로 근무하며
+            현재는 포시에스에서 AI Engineer로 근무하며
             <strong>Document AI, LLM 기반 검색 및 질의응답</strong>을
-            연구·개발하고 있습니다. 대학원 과정 동안에는 멀티모달 정신 건강 상담 대화와 문법 오류 교정을 주로 연구했습니다.
+            연구·개발하고 있습니다. 특히 문서의 구조와 의미적 관계를 활용한 정보
+            검색, 계약서 자동 검토 및 문서 기반 질의응답 시스템 개발을 수행하고
+            있습니다.
           </p>
           <p
-            data-en="I enjoy turning ideas into working demos, validating them through feedback, and solving problems collaboratively."
+            data-en="My main research interests are <strong>Agentic AI, Harness Engineering, RAG, Document AI, and AI-driven Software Testing</strong>. I value turning research ideas into working systems and improving them through experiments and feedback. I aim to build AI systems that solve complex problems in real work environments and deliver practical value."
           >
-            아이디어를 데모로 구현하고, 피드백을 통해 검증하며 개선하는 과정을 좋아합니다.
+            주요 연구 관심 분야는
+            <strong>Agentic AI, Harness Engineering, RAG, Document AI, AI-driven Software Testing</strong>입니다.
+            연구 아이디어를 실제 동작하는 시스템으로 구현하고, 실험과 피드백을 통해
+            개선하는 과정을 중요하게 생각합니다. 실제 업무 환경에서 복잡한 문제를
+            해결하고 실질적인 가치를 제공하는 AI 시스템을 만들어가고자 합니다.
           </p>
         </div>
       </section>
@@ -1243,6 +1258,12 @@ permalink: /about-me/
           <h2>Awards &amp; Scholarships</h2>
         </div>
         <div class="entry">
+          <span class="date">2021.11</span>
+          <span data-en="Engineer Information Processing certification"
+            >정보처리기사 취득</span
+          >
+        </div>
+        <div class="entry">
           <span class="date">2021.03</span>
           <span data-en="Sejong University Merit Scholarship (3rd place)"
             >세종대학교 성적우수장학금 (3위)</span
@@ -1266,12 +1287,6 @@ permalink: /about-me/
             >제5회 세종대학교 SW 경시대회 4등</span
           >
         </div>
-        <div class="entry">
-          <span class="date">2021.11</span>
-          <span data-en="Engineer Information Processing certification"
-            >정보처리기사 취득</span
-          >
-        </div>
       </section>
     </main>
     <footer class="wrap">
@@ -1285,7 +1300,7 @@ permalink: /about-me/
         const en = document.documentElement.lang === "ko";
         document.documentElement.lang = en ? "en" : "ko";
         nodes.forEach((n) => {
-          if (en) n.textContent = n.dataset.en;
+          if (en) n.innerHTML = n.dataset.en;
           else n.innerHTML = n.dataset.ko;
         });
         document.getElementById("lang").setAttribute("aria-checked", String(en));

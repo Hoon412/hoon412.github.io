@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
-SCHOLAR_ID = "cafjDdkAAAAJ"
+SCHOLAR_ID = "YAcZeO0AAAAJ"
 SCHOLAR_URL = (
     f"https://scholar.google.co.kr/citations"
     f"?user={SCHOLAR_ID}&hl=en"
