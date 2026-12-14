@@ -1,89 +1,89 @@
 import json
+import os
+import sys
 import requests
 
-from bs4 import BeautifulSoup
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
 SCHOLAR_ID = "YAcZeO0AAAAJ"
-SCHOLAR_URL = (
-    f"https://scholar.google.co.kr/citations"
-    f"?user={SCHOLAR_ID}&hl=en"
-)
+SERPAPI_URL = "https://serpapi.com/search.json"
 
 ROOT = Path(__file__).resolve().parents[1]
 SAVE_PATH = ROOT / "assets/data/scholar.json"
 
 
-def fetch_scholar_metrics():
+def fetch_scholar_metrics(api_key):
     response = requests.get(
-        SCHOLAR_URL,
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=30,
+        SERPAPI_URL,
+        params={
+            "engine": "google_scholar_author",
+            "author_id": SCHOLAR_ID,
+            "hl": "en",
+            "api_key": api_key,
+        },
+        timeout=60,
     )
-    response.raise_for_status()
 
-    soup = BeautifulSoup(response.text, "html.parser")
-    table = soup.select_one("#gsc_rsb_st")
+    try:
+        data = response.json()
+    except ValueError:
+        # Don't print the request URL: it contains the API key.
+        raise ValueError(f"SerpApi returned HTTP {response.status_code}.")
 
-    if table is None:
-        raise ValueError("Scholar metrics table not found.")
+    if "error" in data:
+        raise ValueError(f"SerpApi error: {data['error']}")
 
-    rows = table.select("tbody tr")
+    if response.status_code != 200:
+        raise ValueError(f"SerpApi returned HTTP {response.status_code}.")
 
-    metrics = {}
-    key_map = {
-        "Citations": "citations",
-    }
+    # cited_by.table looks like:
+    # [{"citations": {"all": 38, "since_2021": 37}}, {"h_index": {...}}, ...]
+    table = data.get("cited_by", {}).get("table", [])
+    citations = None
 
-    for row in rows:
-        cells = row.select("td")
+    for row in table:
+        if "citations" in row:
+            citations = row["citations"].get("all")
+            break
 
-        if len(cells) < 2:
-            continue
-
-        label = cells[0].get_text(strip=True)
-
-        if label in key_map:
-            value = cells[1].get_text(strip=True)
-            metrics[key_map[label]] = int(value.replace(",", ""))
-
-    if set(metrics) != set(key_map.values()):
-        raise ValueError("Incomplete Scholar metrics.")
-
-    if any(value < 0 for value in metrics.values()):
-        raise ValueError("Invalid Scholar metrics.")
+    if not isinstance(citations, int) or citations < 0:
+        raise ValueError("Citation count not found in SerpApi response.")
 
     kst = timezone(timedelta(hours=9))
-    metrics["updated_at"] = datetime.now(kst).isoformat(
-        timespec="seconds"
-    )
 
-    return metrics
+    return {
+        "citations": citations,
+        "updated_at": datetime.now(kst).isoformat(timespec="seconds"),
+    }
 
 
 def main():
+    api_key = os.environ.get("SERPAPI_API_KEY")
+
+    if not api_key:
+        print("SERPAPI_API_KEY is not set.")
+        sys.exit(1)
+
     try:
-        metrics = fetch_scholar_metrics()
-
-        SAVE_PATH.parent.mkdir(parents=True, exist_ok=True)
-
-        # Replace the existing file only after a successful write.
-        temp_path = SAVE_PATH.with_suffix(".tmp")
-
-        temp_path.write_text(
-            json.dumps(metrics, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
-
-        temp_path.replace(SAVE_PATH)
-
-        print("Scholar metrics updated successfully.")
-        print(metrics)
-
+        metrics = fetch_scholar_metrics(api_key)
     except Exception as e:
         print(f"Scholar update failed: {e}")
         print("Keeping the last successfully collected metrics.")
+        sys.exit(1)
+
+    SAVE_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    # Replace the existing file only after a successful write.
+    temp_path = SAVE_PATH.with_suffix(".tmp")
+    temp_path.write_text(
+        json.dumps(metrics, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    temp_path.replace(SAVE_PATH)
+
+    print("Scholar metrics updated successfully.")
+    print(metrics)
 
 
 if __name__ == "__main__":
