@@ -326,6 +326,28 @@ permalink: /about-me/
       [hidden] {
         display: none !important;
       }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        transform: translate(-50%, 12px);
+        background: var(--navy);
+        color: white;
+        font-size: 13px;
+        padding: 10px 16px;
+        border-radius: 6px;
+        box-shadow: 0 6px 20px #00000030;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s, transform .2s;
+        z-index: 200;
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
       @media (max-width: 640px) {
         .wrap {
           padding: 0 20px;
@@ -1293,6 +1315,46 @@ permalink: /about-me/
       © Hoonrae Kim ·
       <a href="mailto:hoonrae@postech.ac.kr">hoonrae@postech.ac.kr</a>
     </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      // mailto: does nothing on devices without a mail app, so also copy the
+      // address and say so. The link's default action still runs.
+      (() => {
+        const toast = document.getElementById("toast");
+        let timer;
+        function copy(text) {
+          if (navigator.clipboard && window.isSecureContext)
+            return navigator.clipboard.writeText(text);
+          return new Promise((resolve, reject) => {
+            const t = document.createElement("textarea");
+            t.value = text;
+            t.style.cssText = "position:fixed;opacity:0";
+            document.body.appendChild(t);
+            t.select();
+            const ok = document.execCommand("copy");
+            t.remove();
+            ok ? resolve() : reject();
+          });
+        }
+        document.addEventListener("click", (e) => {
+          const a = e.target.closest('a[href^="mailto:"]');
+          if (!a) return;
+          const address = a.getAttribute("href").slice(7).split("?")[0];
+          const en = document.documentElement.lang === "en";
+          const show = (msg) => {
+            toast.textContent = msg;
+            toast.classList.add("show");
+            clearTimeout(timer);
+            timer = setTimeout(() => toast.classList.remove("show"), 3000);
+          };
+          copy(address).then(
+            () => show(en ? "Email address copied: " + address
+                          : "이메일 주소를 복사했습니다: " + address),
+            () => show(address)
+          );
+        });
+      })();
+    </script>
     <script>
       const nodes = [...document.querySelectorAll("[data-en]")];
       nodes.forEach((n) => (n.dataset.ko = n.innerHTML));
